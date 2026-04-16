@@ -8,8 +8,9 @@ import (
 )
 
 type WriteCypherInput struct {
-	Query  string `json:"query" jsonschema:"default=MATCH(n) RETURN n,description=The Cypher query to execute"`
-	Params Params `json:"params,omitempty" jsonschema:"default={},description=Parameters to pass to the Cypher query"`
+	Query    string `json:"query" jsonschema:"default=MATCH(n) RETURN n,description=The Cypher query to execute"`
+	Params   Params `json:"params,omitempty" jsonschema:"default={},description=Parameters to pass to the Cypher query"`
+	Database string `json:"database,omitempty" jsonschema:"description=Optional Neo4j database name to execute the query against. If not provided the server-configured database is used."`
 }
 
 func WriteCypherSpec() mcp.Tool {

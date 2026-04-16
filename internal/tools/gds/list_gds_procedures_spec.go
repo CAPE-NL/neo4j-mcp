@@ -5,8 +5,8 @@ package gds
 
 import "github.com/mark3labs/mcp-go/mcp"
 
-type EmptyInput struct {
-	Properties map[string]interface{} `json:"properties"`
+type ListGDSProceduresInput struct {
+	Database string `json:"database,omitempty" jsonschema:"description=Optional Neo4j database name to list GDS procedures from. If not provided the server-configured database is used."`
 }
 
 func ListGDSProceduresSpec() mcp.Tool {
@@ -26,6 +26,6 @@ func ListGDSProceduresSpec() mcp.Tool {
 		mcp.WithIdempotentHintAnnotation(true),
 		mcp.WithDestructiveHintAnnotation(false),
 		mcp.WithOpenWorldHintAnnotation(true),
-		mcp.WithInputSchema[EmptyInput](),
+		mcp.WithInputSchema[ListGDSProceduresInput](),
 	)
 }

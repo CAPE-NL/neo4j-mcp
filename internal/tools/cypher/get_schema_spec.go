@@ -6,8 +6,8 @@ package cypher
 import (
 	"github.com/mark3labs/mcp-go/mcp"
 )
-type EmptyInput struct {
-    Properties map[string]interface{} `json:"properties"`
+type GetSchemaInput struct {
+	Database string `json:"database,omitempty" jsonschema:"description=Optional Neo4j database name to retrieve schema from. If not provided the server-configured database is used."`
 }
 
 func GetSchemaSpec() mcp.Tool {
@@ -20,6 +20,6 @@ func GetSchemaSpec() mcp.Tool {
 		mcp.WithIdempotentHintAnnotation(true),
 		mcp.WithDestructiveHintAnnotation(false),
 		mcp.WithOpenWorldHintAnnotation(true),
-		mcp.WithInputSchema[EmptyInput](),
+		mcp.WithInputSchema[GetSchemaInput](),
 	)
 }

@@ -8,6 +8,7 @@ import (
 	"log/slog"
 
 	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/neo4j/mcp/internal/database"
 	"github.com/neo4j/mcp/internal/tools"
 )
 
@@ -33,6 +34,10 @@ func handleWriteCypher(ctx context.Context, request mcp.CallToolRequest, deps *t
 
 	Query := args.Query
 	Params := args.Params
+
+	if args.Database != "" {
+		ctx = database.WithDatabase(ctx, args.Database)
+	}
 
 	// Validate that query is not empty
 	if Query == "" {

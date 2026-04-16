@@ -8,6 +8,7 @@ import (
 	"log/slog"
 
 	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/neo4j/mcp/internal/database"
 	"github.com/neo4j/mcp/internal/tools"
 	"github.com/neo4j/neo4j-go-driver/v6/neo4j"
 )
@@ -33,6 +34,10 @@ func handleReadCypher(ctx context.Context, request mcp.CallToolRequest, deps *to
 	}
 	Query := args.Query
 	Params := args.Params
+
+	if args.Database != "" {
+		ctx = database.WithDatabase(ctx, args.Database)
+	}
 
 	slog.Info("executing read cypher query", "query", Query)
 

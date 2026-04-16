@@ -50,8 +50,13 @@ func NewNeo4jService(driver neo4j.Driver, database string, transportMode config.
 func (s *Neo4jService) buildQueryOptions(ctx context.Context, baseOptions ...neo4j.ExecuteQueryConfigurationOption) []neo4j.ExecuteQueryConfigurationOption {
 	txMetadata := neo4j.WithTxMetadata(map[string]any{"app": strings.Join([]string{appName, s.neo4jMCPVersion}, "/")})
 
+	database := s.database
+	if db, ok := GetDatabaseOverride(ctx); ok {
+		database = db
+	}
+
 	queryOptions := []neo4j.ExecuteQueryConfigurationOption{
-		neo4j.ExecuteQueryWithDatabase(s.database),
+		neo4j.ExecuteQueryWithDatabase(database),
 		neo4j.ExecuteQueryWithTransactionConfig(txMetadata),
 	}
 
